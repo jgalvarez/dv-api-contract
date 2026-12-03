@@ -278,6 +278,7 @@ export const reportClaimSchema = z.enum([
   'professional_license',
   'liveness',
   'statement_acknowledgement',
+  'continuity_check',
 ]);
 export type ReportClaim = z.infer<typeof reportClaimSchema>;
 
@@ -438,6 +439,23 @@ export const reportFactsSchema = z.object({
   license_status: z.string().nullish(),
   /** The license's expiry date, `YYYY-MM-DD`. */
   license_expires_on: z.string().nullish(),
+  /** The hiring stage a continuity check belongs to: `interview`, `offer` or `day_one`. */
+  continuity_stage: z.string().optional(),
+  /** How the candidate showed it: `account_sign_in`, `email_code`, `selfie` or `id_and_selfie`. */
+  continuity_method: z.string().optional(),
+  /**
+   * The record from the application that the new attempt was compared with:
+   * `verified_email`, `oauth_connection`, `idv_selfie` or `idv_document`. Null when the case held none.
+   */
+  compared_with: z.string().nullish(),
+  /** The day that application record was made, `YYYY-MM-DD` (UTC). */
+  compared_with_recorded_on: z.string().nullish(),
+  /** The day the continuity check was sent to the candidate, `YYYY-MM-DD` (UTC). */
+  requested_on: z.string().optional(),
+  /** The signed-in accounts that recorded seeing the result. Empty when nobody has. */
+  seen_by: z.array(z.string()).optional(),
+  /** The day of the latest such record, `YYYY-MM-DD` (UTC). Null when nobody has. */
+  seen_on: z.string().nullish(),
 });
 export type ReportFacts = z.infer<typeof reportFactsSchema>;
 
