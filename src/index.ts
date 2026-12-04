@@ -117,6 +117,11 @@ export const sessionStatusResponseSchema = z.object({
   applicant_name: z.string().optional(),
   applicant_email: z.string().nullish(),
   /**
+   * Whether the organization may ask the applicant for a continuity check at
+   * a later stage of the same application. Absent or false otherwise.
+   */
+  continuity_checks_enabled: z.boolean().optional(),
+  /**
    * The confirmed email address that later messages about this application
    * are sent to, for an organization that asks for later checks. Absent or
    * null otherwise, and until an address is confirmed.
