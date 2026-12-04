@@ -116,6 +116,23 @@ export const sessionStatusResponseSchema = z.object({
   org_industry: orgIndustrySchema.optional(),
   applicant_name: z.string().optional(),
   applicant_email: z.string().nullish(),
+  /**
+   * The confirmed email address that later messages about this application
+   * are sent to, for an organization that asks for later checks. Absent or
+   * null otherwise, and until an address is confirmed.
+   */
+  contact_email: z
+    .object({
+      /** The address with most of its name hidden. */
+      address_masked: z.string(),
+      /** How it was confirmed: by a `code`, or by a `sign_in` whose provider confirmed it. */
+      confirmed_by: z.enum(['code', 'sign_in']),
+      /** The sign-in provider, for `sign_in`. */
+      provider: z.string().nullish(),
+      /** Whether it is the email address on the application. */
+      is_application_email: z.boolean(),
+    })
+    .nullish(),
   signals_summary: z.array(signalSummarySchema).optional(),
   connected_providers: z.array(connectedProviderSchema).optional(),
   step_up_required: z.boolean().optional(),
@@ -450,6 +467,12 @@ export const reportFactsSchema = z.object({
   compared_with: z.string().nullish(),
   /** The day that application record was made, `YYYY-MM-DD` (UTC). */
   compared_with_recorded_on: z.string().nullish(),
+  /**
+   * For a continuity check compared with an email address: whether that
+   * address is the one on the application. False when it is another address
+   * the candidate confirmed. Null or absent when not known or not an email.
+   */
+  compared_with_application_email: z.boolean().nullish(),
   /** The day the continuity check was sent to the candidate, `YYYY-MM-DD` (UTC). */
   requested_on: z.string().optional(),
   /** The signed-in accounts that recorded seeing the result. Empty when nobody has. */
@@ -496,6 +519,13 @@ export const evidenceReportV1Schema = z.object({
     as_of: z.string().nullable(),
   }),
   case_declined_at: z.string().nullable(),
+  /**
+   * Whether the email address on the application is one the candidate
+   * confirmed. False when they confirmed an email address, and it was a
+   * different one. Null or absent when the application holds no email
+   * address, or the candidate has confirmed none.
+   */
+  application_email_confirmed: z.boolean().nullish(),
   /** Ordered by the case's step order, then by date. Never by outcome or level. */
   rows: z.array(evidenceRowSchema),
   not_requested: z.array(reportClaimSchema),
