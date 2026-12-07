@@ -473,6 +473,13 @@ export const reportFactsSchema = z.object({
   /** The day that application record was made, `YYYY-MM-DD` (UTC). */
   compared_with_recorded_on: z.string().nullish(),
   /**
+   * When that application record was made, as an ISO 8601 time: the moment
+   * `compared_with_recorded_on` is the UTC day of. Present, absent or null
+   * exactly when that key is. A reader showing a day in its own time zone
+   * reads this one.
+   */
+  compared_with_recorded_at: z.string().nullish(),
+  /**
    * For a continuity check compared with an email address: whether that
    * address is the one on the application. False when it is another address
    * the candidate confirmed. Null or absent when not known or not an email.
@@ -480,10 +487,21 @@ export const reportFactsSchema = z.object({
   compared_with_application_email: z.boolean().nullish(),
   /** The day the continuity check was sent to the candidate, `YYYY-MM-DD` (UTC). */
   requested_on: z.string().optional(),
+  /**
+   * When the continuity check was sent to the candidate, as an ISO 8601 time:
+   * the moment `requested_on` is the UTC day of. Present or absent exactly
+   * when that key is.
+   */
+  requested_at: z.string().optional(),
   /** The signed-in accounts that recorded seeing the result. Empty when nobody has. */
   seen_by: z.array(z.string()).optional(),
   /** The day of the latest such record, `YYYY-MM-DD` (UTC). Null when nobody has. */
   seen_on: z.string().nullish(),
+  /**
+   * When the latest such record was made, as an ISO 8601 time: the moment
+   * `seen_on` is the UTC day of. Present, absent or null exactly when that key is.
+   */
+  seen_at: z.string().nullish(),
 });
 export type ReportFacts = z.infer<typeof reportFactsSchema>;
 
