@@ -169,6 +169,23 @@ export const sessionStatusResponseSchema = z.object({
   // deriving its own "did they earn the credit" answer from
   // `applicant_idv_verified` cannot land on a stricter number than the gate.
   idv_credit_earned: z.boolean().optional(),
+  // The session's identity check, as the server decides it, so a consumer
+  // does not re-derive it from step results. `state`:
+  //   - `passed`: the check passed (the provider's status for the whole
+  //     session was success);
+  //   - `open`: the provider is still running or reviewing a session, or
+  //     another try was granted and has no result yet;
+  //   - `ended_not_passed`: the newest check ended without passing;
+  //   - `not_started`: none of the above.
+  // `tries_left`: how many more tries the session may ask for after a check
+  // that ended without passing.
+  // Declining is `applicant_idv_skipped` / `voucher_idv_skipped`, not a state.
+  idv_check: z
+    .object({
+      state: z.enum(['not_started', 'open', 'passed', 'ended_not_passed']),
+      tries_left: z.number(),
+    })
+    .optional(),
   // The vouch requirement the submit gate applies to this session, and how far
   // the applicant is toward it. `required` is null when no requirement can be
   // stated yet. `required_by` names the rule that produced `required`: 'flow'
