@@ -502,6 +502,13 @@ export const reportFactsSchema = z.object({
    * the candidate confirmed. Null or absent when not known or not an email.
    */
   compared_with_application_email: z.boolean().nullish(),
+  /**
+   * For a continuity check by `selfie`: whether the identity provider's
+   * result says the new selfie was compared with the earlier one. True only
+   * when it says so; false when it says it was not; null or absent when the
+   * result does not say, or for any other check.
+   */
+  selfie_compared_with_earlier: z.boolean().nullish(),
   /** The day the continuity check was sent to the candidate, `YYYY-MM-DD` (UTC). */
   requested_on: z.string().optional(),
   /**
